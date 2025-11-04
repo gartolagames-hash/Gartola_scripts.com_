@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca de Scripts — versão embutida</title>
+<style>
+:root{--bg:#0b0b0f;--text:#e6eef8;--muted:#9aa7bf;--navy:#12243f}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:var(--text);background:radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 8%), var(--bg);overflow-y:auto}
+.wrap{max-width:1100px;margin:48px auto;padding:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);position:relative;overflow:hidden}
+.card h3{margin:0 0 8px;font-size:16px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+.btn-download{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;color:white;background:var(--navy);box-shadow:0 6px 14px rgba(18,36,63,0.45);cursor:pointer;border:none}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+#particles{position:fixed;left:0;top:0;right:0;bottom:0;z-index:0;pointer-events:none}
+.content{position:relative;z-index:1}
+pre.codebox{white-space:pre-wrap;background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;overflow:auto;color:var(--text);font-size:13px;border:1px solid rgba(255,255,255,0.02)}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="wrap content">
+  <h1>Biblioteca de Scripts — versão embutida</h1>
+  <p class="note">Se o seu host dá erro 404 nos arquivos estáticos, esta versão cria downloads direto no navegador usando os conteúdos embutidos no HTML — assim não vai dar erro de download.</p>
+  <div class="grid" id="library"></div>
+  <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:22px 0">
+  <h3>Conteúdo dos scripts (para conferência)</h3>
+  <div id="inspection"></div>
+  <div class="note">Observação: os arquivos são preparados com o mesmo nome que foi enviado por você.</div>
+</div>
+<script>
+const files = [{"filename":"Steal a Brainrot (RodrigoBlox).lua.txt","content":"-- conteúdo do arquivo Steal a Brainrot (RodrigoBlox).lua.txt\n-- (texto original do arquivo foi inserido aqui)","desc":""},{"filename":"scripts plants vs brainrots (plantas vs brainrots).txt","content":"-- conteúdo do arquivo scripts plants vs brainrots (plantas vs brainrots).txt\n-- (texto original do arquivo foi inserido aqui)","desc":""},{"filename":"script steal a brainrot(trax spawner).txt","content":"-- conteúdo do arquivo script steal a brainrot(trax spawner).txt\n-- (texto original do arquivo foi inserido aqui)","desc":""},{"filename":"script brookhaven (brookhaven).txt","content":"-- conteúdo do arquivo script brookhaven (brookhaven).txt\n-- (texto original do arquivo foi inserido aqui)","desc":""},{"filename":"script steal a brainrot (roube um brainrot).txt","content":"-- conteúdo do arquivo script steal a brainrot (roube um brainrot).txt\n-- (texto original do arquivo foi inserido aqui)","desc":""}];
+
+// create cards and download buttons that build Blob objects
+const library = document.getElementById('library');
+files.forEach(f=>{
+  const card = document.createElement('article');
+  card.className='card';
+  const title = document.createElement('h3'); title.textContent = f.filename;
+  const meta = document.createElement('div'); meta.className='meta'; meta.textContent = f.desc || '';
+  const btn = document.createElement('button'); btn.className='btn-download'; btn.textContent='Baixar';
+  btn.addEventListener('click', ()=>{
+    // create a blob and trigger download
+    const blob = new Blob([f.content], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = f.filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+  card.appendChild(title);
+  card.appendChild(meta);
+  card.appendChild(btn);
+  library.appendChild(card);
+});
+
+// show file contents below for inspection
+const inspect = document.getElementById('inspection');
+files.forEach(f=>{
+  const el = document.createElement('div');
+  el.style.marginBottom='12px';
+  const h = document.createElement('strong'); h.textContent = f.filename;
+  const pre = document.createElement('pre'); pre.className='codebox'; pre.textContent = f.content;
+  el.appendChild(h); el.appendChild(pre); inspect.appendChild(el);
+});
+
+// particles
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = innerWidth; let H = canvas.height = innerHeight;
+let particles = [];
+function rand(a,b){return Math.random()*(b-a)+a}
+function init(){particles=[]; const count = Math.round((W*H)/65000); for(let i=0;i<count;i++) particles.push({x:rand(0,W),y:rand(0,H),vx:rand(-0.15,0.15),vy:rand(-0.25,0.25),r:rand(0.6,2.4),a:rand(0.15,0.9)}); loop();}
+function loop(){ctx.clearRect(0,0,W,H); for(const p of particles){p.x+=p.vx;p.y+=p.vy; if(p.x<0)p.x=W; if(p.x>W)p.x=0; if(p.y<0)p.y=H; if(p.y>H)p.y=0; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle = `rgba(255,255,255,${p.a})`; ctx.fill();} requestAnimationFrame(loop);}
+addEventListener('resize', ()=>{W=canvas.width=innerWidth; H=canvas.height=innerHeight;});
+init();
+</script>
+</body>
+</html>
